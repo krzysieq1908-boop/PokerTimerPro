@@ -1,5 +1,6 @@
 import { Users, Coins, Trophy, TrendingUp, DollarSign, UserMinus, UserPlus, RefreshCw, PlusCircle, MinusCircle } from 'lucide-react';
 import { TournamentConfig } from '../types';
+import { computeTournamentNumbers } from '../lib/tournament';
 
 interface StatsDisplayProps {
   stats: TournamentConfig;
@@ -7,20 +8,7 @@ interface StatsDisplayProps {
 }
 
 export function StatsDisplay({ stats, onUpdate }: StatsDisplayProps) {
-  // Calculations
-  const totalChips = 
-    (stats.totalEntries * stats.startingStack) + 
-    (stats.rebuys * stats.rebuyStack) + 
-    (stats.addons * stats.addonStack);
-  
-  const avgStack = stats.playersRemaining > 0 
-    ? Math.floor(totalChips / stats.playersRemaining) 
-    : 0;
-
-  const prizePool = 
-    (stats.totalEntries * stats.buyIn) + 
-    (stats.rebuys * stats.rebuyCost) + 
-    (stats.addons * stats.addonCost);
+  const { totalChips, avgStack, prizePool, payouts: payoutStructure } = computeTournamentNumbers(stats);
 
   const handlePlayerBust = () => {
     if (stats.playersRemaining > 0) {
@@ -44,23 +32,6 @@ export function StatsDisplay({ stats, onUpdate }: StatsDisplayProps) {
   const handleAddon = () => {
     onUpdate({ addons: stats.addons + 1 });
   };
-
-  // Parse payouts
-  const payoutStructure = (stats.payouts || "").split('\n')
-    .map(line => {
-      const parts = line.split(':');
-      if (parts.length < 2) return null;
-      const place = parts[0].trim();
-      const percentageStr = parts[1].trim().replace('%', '');
-      const percentage = parseFloat(percentageStr);
-      if (isNaN(percentage)) return null;
-      return {
-        place,
-        amount: Math.floor(prizePool * (percentage / 100)),
-        percent: percentage
-      };
-    })
-    .filter((item): item is { place: string; amount: number; percent: number } => item !== null);
 
   return (
     <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

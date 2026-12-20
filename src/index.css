@@ -1,10 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Ledger theme */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-plex: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --font-plexmono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #13110f;
+  --color-ink-2: #1b1916;
+  --color-ink-3: #24211d;
+  --color-rule: #34302a;
+  --color-paper: #ece4d3;
+  --color-muted: #9a9183;
+  --color-faint: #5f584e;
+  --color-signal: #ff5b35;
+  --color-felt: #7fb48f;
 }
 
 body {
@@ -50,4 +64,156 @@ input[type=number]::-webkit-outer-spin-button {
 }
 input[type=number] {
   -moz-appearance: textfield;
+}
+
+/* ---------- Ledger theme ---------- */
+
+.ledger {
+  font-family: var(--font-plex);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.ledger ::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+.ledger .label {
+  font-family: var(--font-plexmono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.ledger .clock-col {
+  container-type: inline-size;
+}
+
+.ledger .clock {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  font-size: min(34cqi, 33vh);
+}
+
+.ledger.is-fullscreen .clock {
+  font-size: min(36cqi, 29vh);
+}
+@media (max-width: 1023px) {
+  /* stats are hidden in fullscreen below lg, so the clock can grow */
+  .ledger.is-fullscreen .clock { font-size: min(36cqi, 46vh); }
+}
+@media (max-width: 1023px) and (orientation: landscape) {
+  .ledger.is-fullscreen .clock { font-size: min(36cqi, 26vh); }
+  .ledger.is-fullscreen .blinds { font-size: min(12cqi, 10vh); }
+  .ledger.is-fullscreen .ctl-text { display: none; }
+}
+
+/* fixed-width digit cells so the clock never jitters */
+.ledger .clock .d {
+  display: inline-block;
+  width: 0.47em;
+  text-align: center;
+}
+.ledger .clock .c {
+  display: inline-block;
+  width: 0.22em;
+  text-align: center;
+  transform: translateY(-0.04em);
+}
+
+.ledger .blinds {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.9;
+  font-size: min(12cqi, 10vh);
+}
+
+.ledger.is-fullscreen .blinds {
+  font-size: min(12cqi, 11vh);
+}
+
+.ledger .stat-num {
+  font-size: 3rem;
+  line-height: 1;
+}
+.ledger.is-fullscreen .stat-num {
+  font-size: 2.25rem;
+}
+
+.ledger .num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger .btn {
+  font-family: var(--font-plexmono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-rule);
+  color: var(--color-paper);
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.ledger .btn:hover {
+  border-color: var(--color-muted);
+  background: var(--color-ink-2);
+}
+.ledger .btn:active {
+  background: var(--color-ink-3);
+}
+.ledger .btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.ledger .btn:focus-visible,
+.ledger .field:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+.ledger .field {
+  background: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  color: var(--color-paper);
+  font-family: var(--font-plexmono);
+  font-size: 14px;
+  outline: none;
+}
+.ledger .field:focus {
+  border-color: var(--color-paper);
+}
+
+.ledger .scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+  overscroll-behavior: contain;
+}
+
+@keyframes ledger-flash {
+  0%, 100% { opacity: 0; }
+  10%, 30%, 50% { opacity: 1; }
+  20%, 40% { opacity: 0.2; }
+}
+.ledger .level-flash {
+  animation: ledger-flash 3s ease-out forwards;
+}
+
+@keyframes ledger-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+.ledger .live-dot {
+  animation: ledger-blink 1.2s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger .level-flash { animation: none; opacity: 0.6; }
+  .ledger .live-dot { animation: none; }
 }
