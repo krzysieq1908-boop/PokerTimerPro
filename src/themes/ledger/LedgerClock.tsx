@@ -12,9 +12,9 @@ interface LedgerClockProps {
   onTimeChange: (seconds: number) => void;
 }
 
-const pad = (n: number) => n.toString().padStart(2, '0');
+export const pad = (n: number) => n.toString().padStart(2, '0');
 
-function ClockDigits({ value }: { value: string }) {
+export function ClockDigits({ value }: { value: string }) {
   return (
     <>
       {value.split('').map((ch, i) =>
@@ -33,7 +33,7 @@ function ClockDigits({ value }: { value: string }) {
  * Press or drag anywhere on it to set the remaining time
  * (same job as the draggable handle on the classic ring).
  */
-function TimeRail({ timeLeft, total, isWarning, onTimeChange }: { timeLeft: number; total: number; isWarning: boolean; onTimeChange: (s: number) => void }) {
+export function TimeRail({ timeLeft, total, isWarning, onTimeChange }: { timeLeft: number; total: number; isWarning: boolean; onTimeChange: (s: number) => void }) {
   const railRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const safeTotal = total || 1;
@@ -113,7 +113,7 @@ function TimeRail({ timeLeft, total, isWarning, onTimeChange }: { timeLeft: numb
   );
 }
 
-function NextLevelText({ level }: { level: BlindLevel }) {
+export function NextLevelText({ level }: { level: BlindLevel }) {
   if (level.isBreak) {
     return <span className="font-plexmono text-felt text-base sm:text-lg">Break ({level.duration}m)</span>;
   }

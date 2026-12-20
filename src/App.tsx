@@ -11,6 +11,9 @@ import { useTheme } from './theme';
 import { ThemeViewProps } from './themes/types';
 import { ClassicApp } from './themes/classic/ClassicApp';
 import { LedgerApp } from './themes/ledger/LedgerApp';
+import { FlapApp } from './themes/flap/FlapApp';
+import { SwissApp } from './themes/swiss/SwissApp';
+import { FeltApp } from './themes/felt/FeltApp';
 
 const DEFAULT_STATS: TournamentConfig = {
   buyIn: 100,
@@ -87,5 +90,16 @@ export default function App() {
     setTheme,
   };
 
-  return theme === 'classic' ? <ClassicApp {...viewProps} /> : <LedgerApp {...viewProps} />;
+  switch (theme) {
+    case 'classic':
+      return <ClassicApp {...viewProps} />;
+    case 'flap':
+      return <FlapApp {...viewProps} />;
+    case 'swiss':
+      return <SwissApp {...viewProps} />;
+    case 'felt':
+      return <FeltApp {...viewProps} />;
+    default:
+      return <LedgerApp {...viewProps} />;
+  }
 }

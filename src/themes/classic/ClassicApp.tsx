@@ -3,7 +3,8 @@ import { Controls } from '../../components/Controls';
 import { BlindList } from '../../components/BlindList';
 import { SettingsModal } from '../../components/SettingsModal';
 import { StatsDisplay } from '../../components/StatsDisplay';
-import { Settings, Menu, Maximize2, Minimize2, Coffee, Palette } from 'lucide-react';
+import { Settings, Menu, Maximize2, Minimize2, Coffee } from 'lucide-react';
+import { ThemePicker } from '../ThemePicker';
 import { ThemeViewProps } from '../types';
 
 /** The original PokerTimerPro look, kept as-is. */
@@ -18,6 +19,7 @@ export function ClassicApp({
   setShowSidebar,
   showSettings,
   setShowSettings,
+  theme,
   setTheme,
 }: ThemeViewProps) {
   const {
@@ -50,13 +52,7 @@ export function ClassicApp({
           <h1 className="font-bold text-xl tracking-tight">PokerTimer<span className="bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">Pro</span></h1>
         </div>
         <div className="flex items-center gap-2">
-          <button 
-            onClick={() => setTheme('ledger')}
-            className="p-2 hover:bg-white/10 rounded-lg transition-colors text-zinc-400 hover:text-white"
-            title="Switch appearance (Ledger)"
-          >
-            <Palette size={20} />
-          </button>
+          <ThemePicker theme={theme} setTheme={setTheme} tone="classic" />
           <button 
             onClick={toggleFullScreen}
             className="p-2 hover:bg-white/10 rounded-lg transition-colors text-zinc-400 hover:text-white"
